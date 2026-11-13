@@ -5,7 +5,7 @@ import LanguageSwitcher from "./LanguageSwitcher";
 import MegaMenu from "./MegaMenu";
 
 type HeaderProps = {
-  activePage?: "about" | "catalogue" | "blog" | "contact" | "export";
+  activePage?: "home" | "about" | "catalogue" | "blog" | "contact" | "export";
   isSticky: boolean;
   menuOpen: boolean;
   megaOpen: boolean;
@@ -34,6 +34,15 @@ export default function Header({
       </Link>
 
       <nav className="desktop-nav" id="primary-navigation" aria-label="Primary navigation">
+        <Link
+          href="/"
+          className="nav-link"
+          aria-current={activePage === "home" ? "page" : undefined}
+          onClick={onCloseMenu}
+        >
+          Home
+        </Link>
+
         <Link
           href="/about"
           className="nav-link"
@@ -72,7 +81,7 @@ export default function Header({
           aria-current={activePage === "export" ? "page" : undefined}
           onClick={onCloseMenu}
         >
-          Export
+          Global Reach
         </Link>
         <Link
           href="/contact"

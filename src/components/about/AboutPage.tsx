@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
 import Image from "next/image";
-import { ArrowLeft, ArrowRight, ArrowUpRight, BadgeCheck, Container, Factory, Handshake, Leaf, MoveRight, Recycle, Sprout, Target, Telescope } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, BadgeCheck, Container, Factory, Handshake, Leaf, MoveRight, Recycle, Sprout, Telescope } from "lucide-react";
 import PageBanner from "../PageBanner";
 import SiteShell from "../SiteShell";
 
@@ -20,7 +20,7 @@ const FACILITY_SLIDES = [
 const HERO_MATERIALS = ["Paper", "Plastic", "Bagasse", "Aluminum"];
 
 const HERO_FACTS = [
-  { value: "07", label: "Manufacturing units in India" },
+  { value: "01", label: "Stop-solution for all your packaging needs" },
   { value: "04", label: "Material categories" },
   { value: "02", label: "Warehousing hubs, India & USA" },
   { value: "03", label: "Export markets: USA, UAE & UK" },
@@ -49,12 +49,12 @@ const WHY_CHOOSE = [
     image: "/assets/about/why-machine.webp",
     alt: "Row of molded fiber forming machines in a packaging factory",
     title: "Strong Manufacturing Foundation",
-    copy: "Backed by seven manufacturing units, supporting consistent production and diverse packaging requirements for businesses worldwide.",
+    copy: "Backed by several manufacturing units, supporting consistent production and diverse packaging requirements for businesses worldwide.",
   },
   {
     image: "/assets/about/why-products.webp",
     alt: "Paper bags and cup, a bagasse tray and plate, and aluminum containers",
-    title: "Diverse Packaging Manufacturing",
+    title: "Diverse Packaging Products",
     copy: "Manufacturing paper, plastic, molded fiber (bagasse), and aluminum packaging for a wide range of business applications.",
   },
   {
@@ -151,7 +151,7 @@ export default function AboutPage() {
                   <span>Trusted Packaging </span>
                 </span>
                 <span className="ab-line">
-                  <em>manufacturers & Exporters</em>
+                  <em>Manufacturers & Exporters</em>
                 </span>
               </h2>
 
@@ -171,10 +171,11 @@ export default function AboutPage() {
                   01 · Our Foundation
                 </span>
                 <p className="ab-hero-lead">
-                  Arvis Packaging brings together the expertise and capabilities of seven manufacturing units in
-                  India, creating a strong foundation for serving businesses across international markets. Our
-                  collaborative approach combines industry knowledge, production capabilities, and a shared
-                  commitment to maintaining consistent manufacturing standards.
+                  Arvis brings together the expertise and capabilities of several manufacturing units in India,
+                  creating a strong foundation for serving businesses across international markets since 2013. By
+                  combining diverse product ranges, manufacturing strengths, and industry expertise under one
+                  umbrella, Arvis Packaging offers a comprehensive, one-stop solution for all packaging
+                  requirements.
                 </p>
               </div>
               <div className="ab-hero-col">
@@ -185,10 +186,10 @@ export default function AboutPage() {
                   02 · Our Approach
                 </span>
                 <p className="ab-hero-lead">
-                  With a focus on innovation, flexibility, and evolving market demands, we work closely with our
-                  manufacturing teams to support diverse business requirements. Our unified approach enables us
-                  to strengthen manufacturing capabilities, maintain product consistency, and develop long-term
-                  relationships with importers, wholesalers, distributors, and businesses worldwide.
+                  Arvis works closely with all the manufacturing teams to support diverse business requirements
+                  with focus on innovation, flexibility, and evolving market demands. Our unified approach enables
+                  us to strengthen manufacturing capabilities, maintain product consistency, and develop long-term
+                  relationship with businesses worldwide.
                 </p>
               </div>
             </div>
@@ -207,9 +208,9 @@ export default function AboutPage() {
                     {/* OUR VALUES */}
         
 
-          {/* MISSION + VISION */}
-          <section className="ab-mv" id="mission" aria-label="Our mission and vision">
-            <article className="ab-mv-side ab-mv-mission" data-reveal>
+          {/* VISION (mission removed for now; restore the article below to bring it back) */}
+          <section className="ab-mv ab-mv-single" id="vision" aria-label="Our vision">
+            {/* <article className="ab-mv-side ab-mv-mission" data-reveal>
               <span className="ab-mv-word" aria-hidden="true">
                 Mission
               </span>
@@ -223,9 +224,9 @@ export default function AboutPage() {
                 To build lasting, trusted relationships with buyers worldwide through honesty, commitment, and
                 dependable service, making every business interaction simple and seamless.
               </blockquote>
-            </article>
+            </article> */}
 
-            <article className="ab-mv-side ab-mv-vision" data-reveal style={{ transitionDelay: "120ms" }}>
+            <article className="ab-mv-side ab-mv-vision" data-reveal>
               <span className="ab-mv-word" aria-hidden="true">
                 Vision
               </span>
@@ -236,8 +237,9 @@ export default function AboutPage() {
                 Our <em>Vision</em>
               </h2>
               <blockquote>
-                To become a trusted and dependable supply chain partner worldwide by delivering quality packaging,
-                exceptional <span className="text-nowrap">after-sales</span> support, and continuous improvement.
+                To be a globally established provider in packaging solutions, bringing together manufacturing
+                excellence, product diversity, and innovation to create a seamless one-stop experience for
+                businesses worldwide.
               </blockquote>
             </article>
           </section>

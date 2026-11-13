@@ -3,7 +3,7 @@ import ProductListPage from "../../../components/products/ProductListPage";
 import { BAGASSE_PRODUCTS } from "../../../data/materialProducts";
 import "../products.css";
 
-const TITLE = "Bagasse Products";
+const TITLE = "Molded Fiber - Bagasse Products";
 const DESCRIPTION =
   "Browse Arvis Packaging molded fiber bagasse products, including round plates, compartment plates and rectangular trays.";
 const BANNER = "/assets/banner/bagasse-banner.webp";

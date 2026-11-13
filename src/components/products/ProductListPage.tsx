@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { MoveRight } from "lucide-react";
+import { Eye } from "lucide-react";
 import type { CatalogueProduct } from "../../data/paperProducts";
 import { megaMenuItems } from "../MegaMenu";
 import PageBanner from "../PageBanner";
@@ -78,12 +78,18 @@ export default function ProductListPage({
                     {heading} <br />
                     <em>{headingAccent}</em>
                   </h2>
+                  <p className="pl-note">
+                    All products can be made as per standard and custom sizes and prints to meet your brand&apos;s
+                    needs.
+                  </p>
                 </div>
 
                 <ul className="pl-grid">
                   {products.map((product) => (
                     <li key={product.slug}>
-                      <Link className="pl-card" href={`${basePath}/${product.slug}`}>
+                      {/* detail pages are switched off for now; restore this link to bring them back:
+                      <Link className="pl-card" href={`${basePath}/${product.slug}`}> */}
+                      <div className="pl-card">
                         <div className="pl-card-img">
                           <Image
                             src={product.image}
@@ -96,14 +102,28 @@ export default function ProductListPage({
 
                         <div className="pl-card-body">
                           <h3>{product.title}</h3>
-                          <span className="pl-link">
-                            View more <MoveRight size={18} strokeWidth={1.8} aria-hidden="true" />
-                          </span>
                         </div>
-                      </Link>
+                      </div>
+                      {/* </Link> */}
                     </li>
                   ))}
                 </ul>
+
+                {/* one pair of buttons for the whole range */}
+                <div className="pl-actions">
+                  <button className="button primary" type="button" onClick={openQuote}>
+                    Request a Quote
+                  </button>
+                  {/* opens the catalogue PDF at this range's first product */}
+                  <a
+                    className="button pd-catalogue-btn"
+                    href={`/assets/arvis-catalogue.pdf${products[0] ? `#page=${products[0].page}` : ""}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    View Catalogue <Eye size={16} strokeWidth={1.8} aria-hidden="true" />
+                  </a>
+                </div>
               </div>
             </div>
           </section>

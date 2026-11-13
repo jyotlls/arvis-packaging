@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { INSIGHTS } from "../data/insights";
-import { ALUMINUM_PRODUCTS, BAGASSE_PRODUCTS, PLASTIC_PRODUCTS } from "../data/materialProducts";
-import { PAPER_PRODUCTS } from "../data/paperProducts";
+// import { ALUMINUM_PRODUCTS, BAGASSE_PRODUCTS, PLASTIC_PRODUCTS } from "../data/materialProducts";
+// import { PAPER_PRODUCTS } from "../data/paperProducts";
 import { SITE_URL } from "../lib/site";
 
 export const dynamic = "force-static";
@@ -37,6 +37,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
+  /* product detail pages are switched off for now; uncomment to list them again
   const ranges = [
     { path: "/products/paper", items: PAPER_PRODUCTS },
     { path: "/products/plastic", items: PLASTIC_PRODUCTS },
@@ -52,6 +53,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     })),
   );
+  */
 
-  return [...pages, ...products, ...posts];
+  return [...pages, /* ...products, */ ...posts];
 }

@@ -6,7 +6,7 @@ const QUICK_LINKS = [
   { label: "About Us", href: "/about" },
   { label: "Catalogue", href: "/catalogue" },
   { label: "Blogs", href: "/blog" },
-  { label: "Export", href: "/export" },
+  { label: "Global Reach", href: "/export" },
   { label: "Contact Us", href: "/contact" },
 ];
 

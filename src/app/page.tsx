@@ -195,8 +195,8 @@ export default function Home() {
              <span className="brand-lines"></span> THE ARVIS NETWORK
         </div>
           <h2>
-            One Source.<br />
-            <span>A Complete Packaging Supply Chain.</span>
+            One Source<br />
+            <span>A Complete Packaging Supply Chain</span>
           </h2>
           <p>
      The Arvis Network connects every stage of your packaging journey through one coordinated process. From working with trusted manufacturers and maintaining product quality to combining multiple requirements, managing storage, and arranging delivery, every stage works together seamlessly. The result is a simpler, more efficient way to manage diverse packaging needs from order to destination. 

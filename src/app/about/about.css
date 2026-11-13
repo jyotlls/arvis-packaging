@@ -1498,3 +1498,79 @@
         transition: none
     }
 }
+
+/* ---------- VISION ONLY (single centred panel) ---------- */
+.ab-mv-single .ab-mv-side {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 96px 20px 150px;
+    text-align: center;
+    background: var(--off)
+}
+
+.ab-mv-single .ab-mv-icon {
+    margin-bottom: 30px;
+    background: #fff;
+    color: var(--navy)
+}
+
+.ab-mv-single .ab-mv-side:hover .ab-mv-icon {
+    background: var(--kraft);
+    color: var(--ink)
+}
+
+.ab-mv-single blockquote {
+    max-width: 880px;
+    margin-top: 26px;
+    padding-top: 32px;
+    font-size: clamp(1.1rem, 4.4vw, 1.3rem);
+    line-height: 1.65;
+    color: var(--navy)
+}
+
+/* centred gold rule */
+.ab-mv-single blockquote::before {
+    left: 50%;
+    transform: translateX(-50%)
+}
+
+/* outline word centred along the bottom, clear of the statement */
+.ab-mv-single .ab-mv-word,
+.ab-mv-single .ab-mv-side:hover .ab-mv-word {
+    left: 50%;
+    bottom: 18px;
+    transform: translateX(-50%);
+    font-size: clamp(4.5rem, 22vw, 7.5rem);
+    white-space: nowrap
+}
+
+.ab-mv-single .ab-mv-side:hover .ab-mv-word {
+    -webkit-text-stroke-color: rgba(200, 168, 116, .45)
+}
+
+@media (min-width: 992px) {
+    .ab-mv-single .ab-mv-side {
+        padding: 120px 8vw clamp(200px, 15vw, 250px)
+    }
+
+    .ab-mv-single .ab-mv-word,
+    .ab-mv-single .ab-mv-side:hover .ab-mv-word {
+        bottom: 28px;
+        font-size: clamp(7rem, 10vw, 10rem)
+    }
+
+    .ab-mv-single .ab-mv-side:hover {
+        flex-grow: 1
+    }
+
+    .ab-mv-single blockquote {
+        font-size: clamp(1.4rem, 1.75vw, 1.85rem);
+        line-height: 1.6
+    }
+
+    .ab-mv-single .ab-mv-icon {
+        width: 88px;
+        height: 88px
+    }
+}

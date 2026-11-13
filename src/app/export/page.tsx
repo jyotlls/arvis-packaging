@@ -19,7 +19,7 @@ const STRUCTURED_DATA = {
   "@type": "BreadcrumbList",
   itemListElement: [
     { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-    { "@type": "ListItem", position: 2, name: "Export", item: `${SITE_URL}/export` },
+    { "@type": "ListItem", position: 2, name: "Global Reach", item: `${SITE_URL}/export` },
   ],
 };
 

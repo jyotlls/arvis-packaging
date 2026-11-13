@@ -56,9 +56,9 @@ export default function ExportPage() {
       {({ openQuote }) => (
         <main className="ex" ref={rootRef}>
           <PageBanner
-            title="Export"
+            title="Global Reach"
             image="/assets/banner/export-banner.webp"
-            trail={[{ label: "Export" }]}
+            trail={[{ label: "Global Reach" }]}
           />
 
           {/* GLOBAL LOGISTICS & WAREHOUSING */}
@@ -73,16 +73,15 @@ export default function ExportPage() {
                   <em>Across International Markets</em>
                 </h2>
                 <p className="ex-logistics-lead">
-                  Arvis Packaging brings together a network of Indian packaging manufacturers, serving businesses
-                  in the USA, UK, and UAE with a diverse range of paper, plastic, bagasse, and aluminum packaging
-                  solutions. We work with importers, distributors, and wholesalers across various industries to
-                  meet their packaging requirements.
+                  Arvis Packaging brings together a network of Indian packaging manufacturers to serve businesses
+                  across the USA, UK, and UAE with a comprehensive range of paper, plastic, bagasse, and aluminium
+                  packaging solutions.
                 </p>
                 <p className="ex-logistics-lead">
-                  Our export services include product specification management, customization, order
-                  consolidation, and export shipment coordination. By combining the capabilities of multiple
-                  manufacturers, we help buyers manage diverse packaging orders through an integrated and organized
-                  supply network.
+                  Our export services covers product specification management, customization, order
+                  consolidation, and end-to-end export shipment coordination. By bringing together products from
+                  multiple manufacturing units under one integrated platform, Arvis enables buyers to consolidate
+                  diverse packaging requirements into a single, streamlined export process.
                 </p>
               </div>
 

@@ -73,6 +73,13 @@ a.pl-cat.is-active {
     margin-bottom: 48px
 }
 
+.pl-note {
+    margin: 16px 0 0;
+    font-size: 17px;
+    line-height: 1.6;
+    opacity: .8
+}
+
 .pl-grid {
     display: grid;
     gap: 24px;
@@ -104,9 +111,64 @@ a.pl-cat.is-active {
     box-shadow: 0 26px 40px -30px rgba(7, 61, 105, .5)
 }
 
-.pl-card:focus-visible {
+.pl-card:focus-visible,
+.pl-card-main:focus-visible {
     outline: 2px solid var(--kraft);
     outline-offset: 4px
+}
+
+/* list cards: photo + name link, then the two buttons */
+.pl-card-main {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    color: inherit;
+    text-decoration: none;
+    border-radius: 14px 14px 0 0
+}
+
+.pl-card-main .pl-card-body {
+    padding-bottom: 18px
+}
+
+.pl-card-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 0 20px 24px
+}
+
+.pl-card-actions .button {
+    justify-content: center;
+    gap: 6px;
+    min-width: 0;
+    padding: 12px 8px;
+    font-size: 11.5px;
+    letter-spacing: .05em;
+    white-space: nowrap
+}
+
+.pl-card-actions .pd-catalogue-btn {
+    padding: 10.5px 8px
+}
+
+.pl-card-actions .button:hover,
+.pl-card-actions .button:focus-visible {
+    transform: none
+}
+
+/* list page: single quote + catalogue pair below the grid */
+.pl-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 48px
+}
+
+.pl-actions .button {
+    justify-content: center;
+    gap: 8px
 }
 
 .pl-card-img {
@@ -258,8 +320,27 @@ a.pl-cat.is-active {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 14px 26px;
+    gap: 14px;
     margin-top: 32px
+}
+
+/* outlined partner to the Request a Quote button: same size and shape, fills kraft on hover */
+.pd-catalogue-btn {
+    border: 1.5px solid var(--navy);
+    border-radius: 10px;
+    padding: 16.5px 22px;
+    background: linear-gradient(115deg, transparent 0%, transparent 48%, var(--kraft) 48%, var(--kraft) 100%);
+    background-size: 220% 100%;
+    background-position: 0 0;
+    color: var(--navy)
+}
+
+.pd-catalogue-btn:hover,
+.pd-catalogue-btn:focus-visible {
+    background-position: 100% 0;
+    border-color: var(--kraft);
+    color: var(--ink);
+    transform: translateY(-3px)
 }
 
 /* off-white band above the applications */
@@ -496,28 +577,12 @@ a.pl-cat.is-active {
 }
 
 .pd-specs {
-    padding: 30px 20px 90px
+    padding: 20px 20px 60px
 }
 
-.pd-features + /* last section: same cards as the range pages */
-.pd-related {
-    padding: 64px 20px
-}
-
-.pd-related-head {
-    max-width: 720px
-}
-
-.pd-related h2 {
-    margin: 0
-}
-
-.pd-related .pl-grid {
-    margin-top: 48px
-}
-
-.pd-specs {
-    padding-top: 70px
+/* the tables' bottom padding already separates the two sections */
+.pd-specs + .pd-related {
+    padding-top: 0
 }
 
 .pd-table-block {
@@ -594,7 +659,11 @@ a.pl-cat.is-active {
     }
 
     .pd-specs {
-        padding: 40px 4vw 120px
+        padding: 20px 4vw 70px
+    }
+
+    .pd-specs + .pd-related {
+        padding-top: 0
     }
 
     .pd-features + .pd-specs {
@@ -625,7 +694,7 @@ a.pl-cat.is-active {
     .pd-intro {
         grid-template-columns: minmax(0, 500px) minmax(0, 600px);
         justify-content: center;
-        align-items: center;
+        align-items: start;
         gap: clamp(40px, 5vw, 90px);
         padding: 120px 8vw 70px
     }
@@ -644,7 +713,11 @@ a.pl-cat.is-active {
     }
 
     .pd-specs {
-        padding: 40px 8vw 140px
+        padding: 20px 8vw 80px
+    }
+
+    .pd-specs + .pd-related {
+        padding-top: 0
     }
 
     .pd-features + .pd-specs {

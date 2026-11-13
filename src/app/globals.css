@@ -2344,6 +2344,17 @@ h2 em {
 }
 
 
+/* single "explore" link closing the custom packaging block */
+.custom .custom-cta {
+    /* lines up with the feature text: icon column (76px) + gap (20px) */
+    margin-top: 10px;
+    margin-left: 96px;
+    font-size: 14px;
+    letter-spacing: .12em;
+    color: var(--kraft);
+    border-bottom-color: rgba(200, 168, 116, .45)
+}
+
 .custom .custom-options {
     display: flex;
     padding: 20px 0;
@@ -4088,6 +4099,11 @@ nav.footer-col ul a:focus-visible .footer-link-icon {
         justify-self: start;
         margin-top: 20px
     }
+
+    /* icon column 74px + gap 24px */
+    .custom .custom-cta {
+        margin-left: 98px
+    }
 }
 
 @media(max-width:640px) {
@@ -4111,6 +4127,12 @@ nav.footer-col ul a:focus-visible .footer-link-icon {
 
     .custom-features .view-all {
         grid-column: 1;
+        font-size: 13px
+    }
+
+    /* icons stack above the text here, so the link sits flush left */
+    .custom .custom-cta {
+        margin-left: 0;
         font-size: 13px
     }
 

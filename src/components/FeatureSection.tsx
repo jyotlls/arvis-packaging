@@ -19,15 +19,11 @@ const features = [
     icon: ShoppingBag,
     title: "Bespoke Premium Bags",
     copy: "Custom paper bags with regular, glossy, matte, laminated, or foil-printed finishes, paired with paper, ribbon, cotton-rope, or paper-rope handles.",
-    cta: "Explore Bags",
-    href: "#",
   },
   {
     icon: PackageOpen,
     title: "Bespoke Paperboard Boxes",
     copy: "Custom paperboard packaging for burger boxes, fries cups, pizza slice boxes, bakery boxes with windows, gift boxes, and retail magnetic boxes.",
-    cta: "Explore Boxes",
-    href: "#",
   },
 ];
 
@@ -72,7 +68,7 @@ export default function FeatureSection({ onOpenQuote }: FeatureSectionProps) {
         </p>
 
         <ul className="custom-features">
-          {features.map(({ icon: Icon, title, copy, cta, href }) => (
+          {features.map(({ icon: Icon, title, copy }) => (
             <li key={title}>
               <span className="custom-feature-icon" aria-hidden="true">
                 <Icon size={44} strokeWidth={1} />
@@ -80,16 +76,16 @@ export default function FeatureSection({ onOpenQuote }: FeatureSectionProps) {
               <div className="custom-feature-body">
                 <h3>{title}</h3>
                 <p>{copy}</p>
-                   <a className="view-all mt-3" href={href}>
-                            {cta}
-                            <ArrowUpRight size={16} strokeWidth={1.8} aria-hidden="true" />
-                          </a>
               </div>
-        
-             
             </li>
           ))}
         </ul>
+
+        {/* single link for both ranges until each has its own detail page */}
+        <a className="view-all custom-cta" href="/products/paper">
+          Explore Custom Packaging
+          <ArrowUpRight size={16} strokeWidth={1.8} aria-hidden="true" />
+        </a>
 
         <ul className="custom-options">
           {options.map(({ icon: Icon, label }) => (

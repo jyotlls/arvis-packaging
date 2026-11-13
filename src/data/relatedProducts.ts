@@ -1,7 +1,7 @@
 import { ALUMINUM_PRODUCTS, BAGASSE_PRODUCTS, PLASTIC_PRODUCTS } from "./materialProducts";
 import { PAPER_PRODUCTS, type CatalogueProduct } from "./paperProducts";
 
-export type RelatedProduct = Pick<CatalogueProduct, "slug" | "title" | "image" | "alt"> & { href: string };
+export type RelatedProduct = Pick<CatalogueProduct, "slug" | "title" | "image" | "alt" | "page"> & { href: string };
 
 const RANGES = [
   { basePath: "/products/plastic", products: PLASTIC_PRODUCTS },
@@ -12,11 +12,12 @@ const RANGES = [
 
 const card =
   (basePath: string) =>
-  ({ slug, title, image, alt }: CatalogueProduct): RelatedProduct => ({
+  ({ slug, title, image, alt, page }: CatalogueProduct): RelatedProduct => ({
     slug,
     title,
     image,
     alt,
+    page,
     href: `${basePath}/${slug}`,
   });
 
