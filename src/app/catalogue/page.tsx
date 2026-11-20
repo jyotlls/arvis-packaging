@@ -42,7 +42,7 @@ const STRUCTURED_DATA = {
       "@type": "DigitalDocument",
       name: "Arvis Packaging Product Catalogue",
       description: DESCRIPTION,
-      url: `${SITE_URL}/assets/arvis-catalogue.pdf`,
+      url: `${SITE_URL}/assets/catalogue/Arvis%20catalogue.pdf`,
       encodingFormat: "application/pdf",
       publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
     },

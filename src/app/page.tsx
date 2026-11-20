@@ -508,16 +508,16 @@ export default function Home() {
             </h2>
             <p>Review the complete Arvis range, including sizes, case packs and product specifications.</p>
             <div className="catalogue-actions">
-              <a className="button inverse" href="/assets/arvis-catalogue.pdf" target="_blank" rel="noreferrer">
+              <a className="button inverse" href="/assets/catalogue/Arvis%20catalogue.pdf" target="_blank" rel="noreferrer">
                 View catalogue <ArrowUpRight size={16} strokeWidth={1.8} aria-hidden="true" />
               </a>
-              <a className="button text light-link" href="/assets/arvis-catalogue.pdf" download>
+              <a className="button text light-link" href="/assets/catalogue/Arvis%20catalogue.pdf" download>
                 Download PDF <ArrowDown size={16} strokeWidth={1.8} aria-hidden="true" />
               </a>
             </div>
           </div>
 
-          <a className="catalogue-cover" href="/assets/arvis-catalogue.pdf" target="_blank" rel="noreferrer" aria-label="Open Arvis catalogue">
+          <a className="catalogue-cover" href="/assets/catalogue/Arvis%20catalogue.pdf" target="_blank" rel="noreferrer" aria-label="Open Arvis catalogue">
             <Image
               src="/assets/catalogue-cover.jpg"
               alt="Cover of the Arvis Packaging product catalogue"

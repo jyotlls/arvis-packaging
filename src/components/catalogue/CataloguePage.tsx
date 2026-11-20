@@ -8,7 +8,7 @@ import SiteShell from "../SiteShell";
 
 const CATALOGUE = {
   title: "Arvis Packaging Product Catalogue",
-  file: "/assets/arvis-catalogue.pdf",
+  file: "/assets/catalogue/Arvis%20catalogue.pdf",
   downloadName: "Arvis-Packaging-Catalogue.pdf",
   cover: "/assets/catalogue/arvis-catalogue-cover-hd.webp",
   pages: 40,

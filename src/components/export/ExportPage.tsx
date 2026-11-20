@@ -69,7 +69,7 @@ export default function ExportPage() {
                   <span className="brand-lines"></span>GLOBAL REACH
                 </p>
                 <h2 id="ex-logistics-title">
-                  Packaging Exports <br />
+                  Packaging Experts <br />
                   <em>Across International Markets</em>
                 </h2>
                 <p className="ex-logistics-lead">

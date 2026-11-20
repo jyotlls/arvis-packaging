@@ -20,10 +20,10 @@ const FACILITY_SLIDES = [
 const HERO_MATERIALS = ["Paper", "Plastic", "Bagasse", "Aluminum"];
 
 const HERO_FACTS = [
-  { value: "01", label: "Stop-solution for all your packaging needs" },
-  { value: "04", label: "Material categories" },
-  { value: "02", label: "Warehousing hubs, India & USA" },
-  { value: "03", label: "Export markets: USA, UAE & UK" },
+    { value: "04", label: "Material categories" },
+    { value: "03", label: "Export markets: USA, UAE & UK" },
+    { value: "02", label: "Warehousing hubs, India & USA" },
+    { value: "01", label: "Stop-solution for all your packaging needs" },
 ];
 
 const CERTIFICATIONS = [
@@ -168,7 +168,7 @@ export default function AboutPage() {
                   <span className="ab-hero-col-icon" aria-hidden="true">
                     <Factory size={26} strokeWidth={1.6} />
                   </span>
-                  01 · Our Foundation
+                  Our Foundation
                 </span>
                 <p className="ab-hero-lead">
                   Arvis brings together the expertise and capabilities of several manufacturing units in India,
@@ -183,7 +183,7 @@ export default function AboutPage() {
                   <span className="ab-hero-col-icon" aria-hidden="true">
                     <Handshake size={26} strokeWidth={1.6} />
                   </span>
-                  02 · Our Approach
+                  Our Approach
                 </span>
                 <p className="ab-hero-lead">
                   Arvis works closely with all the manufacturing teams to support diverse business requirements
@@ -237,9 +237,9 @@ export default function AboutPage() {
                 Our <em>Vision</em>
               </h2>
               <blockquote>
-                To be a globally established provider in packaging solutions, bringing together manufacturing
+                &ldquo;To be a globally established provider in packaging solutions, bringing together manufacturing
                 excellence, product diversity, and innovation to create a seamless one-stop experience for
-                businesses worldwide.
+                businesses worldwide.&rdquo;
               </blockquote>
             </article>
           </section>

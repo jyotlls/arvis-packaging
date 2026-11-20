@@ -117,7 +117,7 @@ export default function ProductListPage({
                   {/* opens the catalogue PDF at this range's first product */}
                   <a
                     className="button pd-catalogue-btn"
-                    href={`/assets/arvis-catalogue.pdf${products[0] ? `#page=${products[0].page}` : ""}`}
+                    href={`/assets/catalogue/Arvis%20catalogue.pdf${products[0] ? `#page=${products[0].page}` : ""}`}
                     target="_blank"
                     rel="noopener noreferrer"
                   >

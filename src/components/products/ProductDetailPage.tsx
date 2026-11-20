@@ -66,7 +66,7 @@ export default function ProductDetailPage({ product, banner, range, related }: P
                 {/* opens the catalogue PDF at this product's first page */}
                 <a
                   className="button pd-catalogue-btn"
-                  href={`/assets/arvis-catalogue.pdf#page=${product.page}`}
+                  href={`/assets/catalogue/Arvis%20catalogue.pdf#page=${product.page}`}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -150,19 +150,7 @@ export default function ProductDetailPage({ product, banner, range, related }: P
                         </div>
                       </Link>
 
-                      <div className="pl-card-actions">
-                        <button className="button primary" type="button" onClick={openQuote}>
-                          Request a Quote
-                        </button>
-                        <a
-                          className="button pd-catalogue-btn"
-                          href={`/assets/arvis-catalogue.pdf#page=${item.page}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          View Catalogue <Eye size={16} strokeWidth={1.8} aria-hidden="true" />
-                        </a>
-                      </div>
+                      
                     </div>
                   </li>
                 ))}
