@@ -2,9 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Eye } from "lucide-react";
 import type { CatalogueProduct } from "../../data/paperProducts";
 import type { RelatedProduct } from "../../data/relatedProducts";
+import { DEMO_PRODUCT_HREF } from "../../lib/site";
 import PageBanner from "../PageBanner";
 import SiteShell from "../SiteShell";
 
@@ -26,24 +26,31 @@ export default function ProductDetailPage({ product, banner, range, related }: P
           <PageBanner
             title={product.title}
             image={banner}
-            trail={[range, { label: product.title }]}
+            trail={[range]}
             variant="article"
           />
 
           {/* PRODUCT */}
           <section className="pd-intro" aria-label="Product overview">
-            <div className="pd-img">
-              <Image
-                src={product.image}
-                alt={product.alt}
-                width={640}
-                height={480}
-                sizes="(min-width: 992px) 44vw, 92vw"
-                priority
-              />
+            {/* photo on a white card, with an offset kraft frame behind it */}
+            <div className="pd-media">
+              <div className="pd-img">
+                <Image
+                  src={product.image}
+                  alt={product.alt}
+                  width={640}
+                  height={480}
+                  sizes="(min-width: 992px) 44vw, 92vw"
+                  priority
+                />
+              </div>
             </div>
 
             <div className="pd-copy">
+              <p className="eyebrow">
+                <span className="brand-lines"></span>
+                {range.label}
+              </p>
               <h2 className="pd-name">{product.title}</h2>
 
               {product.options && (
@@ -63,15 +70,6 @@ export default function ProductDetailPage({ product, banner, range, related }: P
                 <button className="button primary" type="button" onClick={openQuote}>
                   Request a Quote
                 </button>
-                {/* opens the catalogue PDF at this product's first page */}
-                <a
-                  className="button pd-catalogue-btn"
-                  href={`/assets/catalogue/Arvis%20catalogue.pdf#page=${product.page}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  View Product Catalogue <Eye size={18} strokeWidth={1.8} aria-hidden="true" />
-                </a>
               </div>
             </div>
           </section>
@@ -132,9 +130,9 @@ export default function ProductDetailPage({ product, banner, range, related }: P
               <ul className="pl-grid">
                 {related.map((item) => (
                   <li key={item.href}>
-                    {/* placeholder link for now; switch back to item.href when the product pages go live */}
+                    {/* only the demo product has a detail page for now; the rest stay placeholders */}
                     <div className="pl-card">
-                      <Link className="pl-card-main" href="#">
+                      <Link className="pl-card-main" href={item.href === DEMO_PRODUCT_HREF ? item.href : "#"}>
                         <div className="pl-card-img">
                           <Image
                             src={item.image}

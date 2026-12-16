@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Eye } from "lucide-react";
 import type { CatalogueProduct } from "../../data/paperProducts";
+import { DEMO_PRODUCT_HREF } from "../../lib/site";
 import { megaMenuItems } from "../MegaMenu";
 import PageBanner from "../PageBanner";
 import SiteShell from "../SiteShell";
@@ -85,11 +86,10 @@ export default function ProductListPage({
                 </div>
 
                 <ul className="pl-grid">
-                  {products.map((product) => (
-                    <li key={product.slug}>
-                      {/* detail pages are switched off for now; restore this link to bring them back:
-                      <Link className="pl-card" href={`${basePath}/${product.slug}`}> */}
-                      <div className="pl-card">
+                  {products.map((product) => {
+                    const href = `${basePath}/${product.slug}`;
+                    const card = (
+                      <>
                         <div className="pl-card-img">
                           <Image
                             src={product.image}
@@ -103,10 +103,22 @@ export default function ProductListPage({
                         <div className="pl-card-body">
                           <h3>{product.title}</h3>
                         </div>
-                      </div>
-                      {/* </Link> */}
-                    </li>
-                  ))}
+                      </>
+                    );
+
+                    return (
+                      <li key={product.slug}>
+                        {/* only the demo product has a detail page for now */}
+                        {href === DEMO_PRODUCT_HREF ? (
+                          <Link className="pl-card" href={href}>
+                            {card}
+                          </Link>
+                        ) : (
+                          <div className="pl-card">{card}</div>
+                        )}
+                      </li>
+                    );
+                  })}
                 </ul>
 
                 {/* one pair of buttons for the whole range */}

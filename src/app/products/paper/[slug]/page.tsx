@@ -3,15 +3,17 @@ import { notFound } from "next/navigation";
 import ProductDetailPage from "../../../../components/products/ProductDetailPage";
 import { PAPER_PRODUCTS, getPaperProduct } from "../../../../data/paperProducts";
 import { getRelatedProducts } from "../../../../data/relatedProducts";
-import { SITE_NAME } from "../../../../lib/site";
+import { DEMO_PRODUCT_SLUG, SITE_NAME } from "../../../../lib/site";
 import "../../products.css";
 
 const BANNER = "/assets/banner/paper-banner.webp";
 
-// One static page per product.
+// Only the demo product gets a page for now. Return every slug to bring all of them back.
 export function generateStaticParams() {
-  return PAPER_PRODUCTS.map(({ slug }) => ({ slug }));
+  return PAPER_PRODUCTS.filter(({ slug }) => slug === DEMO_PRODUCT_SLUG).map(({ slug }) => ({ slug }));
 }
+
+export const dynamicParams = false;
 
 export async function generateMetadata(props: PageProps<"/products/paper/[slug]">): Promise<Metadata> {
   const { slug } = await props.params;

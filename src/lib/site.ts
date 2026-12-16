@@ -1,4 +1,4 @@
-/* Site-wide settings used by metadata, robots.txt, sitemap.xml and structured data. */
+/* Site-wide settings used by metadata and structured data. */
 
 // Live domain. Set NEXT_PUBLIC_SITE_URL in the deployment if it differs.
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.arvispackaging.com").replace(/\/$/, "");
@@ -6,8 +6,12 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.arvisp
 export const SITE_NAME = "Arvis Packaging";
 
 // Keep the site out of search engines until launch — switch to true when going live.
-// Controls the robots meta tag, robots.txt and the sitemap together.
+// Controls the robots meta tag in layout.tsx.
 export const SITE_INDEXABLE = false;
+
+// Only one product detail page is live, as a design demo. Every other product card stays unlinked.
+export const DEMO_PRODUCT_SLUG = "handle-paper-bags";
+export const DEMO_PRODUCT_HREF = `/products/paper/${DEMO_PRODUCT_SLUG}`;
 
 export const CONTACT = {
   email: "sales@arvispackaging.com",
