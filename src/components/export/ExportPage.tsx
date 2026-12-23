@@ -74,7 +74,7 @@ export default function ExportPage() {
                 </h2>
                 <p className="ex-logistics-lead">
                   Arvis Packaging brings together a network of Indian packaging manufacturers to serve businesses
-                  across the USA, UK, and UAE with a comprehensive range of paper, plastic, bagasse, and aluminium
+                  across the USA, UK, UAE and Canada with a comprehensive range of paper, plastic, bagasse, and aluminium
                   packaging solutions.
                 </p>
                 <p className="ex-logistics-lead">

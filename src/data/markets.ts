@@ -7,6 +7,7 @@ export const MARKETS: Market[] = [
   { code: "us", name: "USA", fullName: "United States", iso: "840", at: [-98, 39] },
   { code: "gb", name: "UK", fullName: "United Kingdom", iso: "826", at: [-2, 53] },
   { code: "ae", name: "UAE", fullName: "United Arab Emirates", iso: "784", at: [54, 24] },
+  { code: "ca", name: "Canada", fullName: "Canada", iso: "124", at: [-106, 56] },
 ];
 
 /* Where the products are made and shipped from */

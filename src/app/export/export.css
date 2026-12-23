@@ -241,7 +241,8 @@
 /* markets row under the map: one card per country, navy when active */
 .ex-markets {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    /* 4 markets: 2 x 2 on phones and tablets, one row of 4 on desktop */
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
     max-width: 980px;
     margin: 30px auto 0;
@@ -475,6 +476,24 @@
 
     .ex-services-grid p {
         font-size: 16px
+    }
+}
+
+/* one row of 4 market cards, slightly tighter so each fits a quarter of the row */
+@media (min-width: 1200px) {
+    .ex-markets {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        max-width: 1320px
+    }
+
+    .ex-market {
+        gap: 16px;
+        padding: 24px 16px
+    }
+
+    .ex-flag-disc {
+        width: 80px;
+        height: 80px
     }
 }
 
