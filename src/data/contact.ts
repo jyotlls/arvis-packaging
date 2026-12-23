@@ -12,9 +12,9 @@ export const CONTACT_DETAILS = {
   ],
   whatsapp: { display: "+91 81696 04127", number: "918169604127" },
   warehouses: [
-    { city: "Mundra", region: "Gujarat, India" },
-    { city: "New Jersey", region: "USA" },
-    { city: "Atlanta", region: "USA" },
-    { city: "Texas", region: "USA" },
+    { city: "Mundra,", region: "Gujarat, India" },
+    { city: "New Jersey,", region: "USA" },
+    { city: "Atlanta,", region: "USA" },
+    { city: "Texas,", region: "USA" },
   ],
 };

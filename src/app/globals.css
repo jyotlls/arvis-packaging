@@ -1080,8 +1080,8 @@ textarea.form-control {
     padding: 0;
     border: 1px solid rgba(255, 255, 255, .45);
     border-radius: 50%;
-    background: transparent;
-    color: #fff;
+    background: #ffffffb9;
+    color: #000;
     cursor: pointer;
     transition: background .25s ease, color .25s ease, transform .25s ease;
 }
