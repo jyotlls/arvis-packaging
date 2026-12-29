@@ -1,0 +1,645 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+enum Role {
+  SUPER_ADMIN
+  ADMIN
+  EDITOR
+}
+
+enum PublishStatus {
+  DRAFT
+  SCHEDULED
+  PUBLISHED
+  ARCHIVED
+}
+
+enum LeadStatus {
+  NEW
+  CONTACTED
+  QUALIFIED
+  CLOSED
+  SPAM
+}
+
+model User {
+  id               String         @id @default(uuid())
+  email            String         @unique
+  passwordHash     String
+  name             String
+  role             Role           @default(EDITOR)
+  isActive         Boolean        @default(true)
+  twoFactorEnabled Boolean        @default(true)
+  lastLoginAt      DateTime?
+  otpTrustHash     String?        @map("otpTrustedIpHash") @db.Char(64)
+  otpTrustedUntil  DateTime?
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+  refreshTokens    RefreshToken[]
+  loginCode        LoginCode?
+  auditLogs        AuditLog[]
+
+  @@map("users")
+}
+
+model LoginCode {
+  userId       String   @id
+  challengeId  String   @unique
+  codeHash     String   @db.Char(64)
+  expiresAt    DateTime
+  attemptsLeft Int
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("login_codes")
+}
+
+model RefreshToken {
+  id        String    @id @default(uuid())
+  userId    String
+  tokenHash String    @unique
+  userAgent String? @db.Text
+  ip        String?
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("refresh_tokens")
+}
+
+model Media {
+  id         String   @id @default(uuid())
+  key        String   @unique @db.VarChar(500)
+  filename   String
+  mimeType   String
+  size       Int
+  alt        String? @db.Text
+  uploadedBy String?
+  createdAt  DateTime @default(now())
+
+  @@map("media")
+}
+
+model Testimonial {
+  id        String        @id @default(uuid())
+  author    String
+  company   String?
+  quote     String @db.Text
+  rating    Int?
+  status    PublishStatus @default(DRAFT)
+  createdAt DateTime      @default(now())
+
+  @@map("testimonials")
+}
+
+model Setting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt
+
+  @@map("settings")
+}
+
+enum MenuLocation {
+  HEADER
+  FOOTER
+}
+
+enum MenuItemType {
+  PAGE
+  URL
+  GROUP
+}
+
+model Page {
+  id          String        @id @default(uuid())
+  slug        String        @unique
+  title       String
+  status      PublishStatus @default(DRAFT)
+  isHome      Boolean       @default(false)
+  // Ordered list of content blocks: [{ id, type, data }]. Shape validated in PagesService.
+  blocks      Json          @default("[]")
+  seoTitle    String?
+  seoDesc     String? @db.Text
+  ogImage     String? @db.Text
+  publishedAt DateTime?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  menuItems   MenuItem[]
+
+  @@index([status])
+  @@map("pages")
+}
+
+model Menu {
+  id        String       @id @default(uuid())
+  location  MenuLocation @unique
+  name      String
+  updatedAt DateTime     @updatedAt
+  items     MenuItem[]
+
+  @@map("menus")
+}
+
+model MenuItem {
+  id           String       @id @default(uuid())
+  menuId       String
+  parentId     String?
+  label        String
+  type         MenuItemType @default(PAGE)
+  pageId       String?
+  url          String? @db.Text
+  openInNewTab Boolean      @default(false)
+  isVisible    Boolean      @default(true)
+  sortOrder    Int          @default(0)
+  menu         Menu         @relation(fields: [menuId], references: [id], onDelete: Cascade)
+  parent       MenuItem?    @relation("MenuTree", fields: [parentId], references: [id], onDelete: Cascade)
+  children     MenuItem[]   @relation("MenuTree")
+  page         Page?        @relation(fields: [pageId], references: [id], onDelete: SetNull)
+
+  @@index([menuId, parentId, sortOrder])
+  @@map("menu_items")
+}
+
+model Service {
+  id         String        @id @default(uuid())
+  slug       String        @unique
+  title      String
+  summary    String? @db.Text
+  content    String? @db.LongText
+  icon       String?
+  coverMedia String? @db.Text
+  gallery    Json          @default("[]")
+  status     PublishStatus @default(DRAFT)
+  sortOrder  Int           @default(0)
+  seoTitle   String?
+  seoDesc    String? @db.Text
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+
+  @@index([status, sortOrder])
+  @@map("services")
+}
+
+model Post {
+  id             String         @id @default(uuid())
+  slug           String         @unique
+  title          String
+  excerpt        String? @db.Text
+  content        String @db.LongText
+  coverMedia     String? @db.Text
+  featuredAlt    String? @db.Text
+  ogImage        String? @db.Text
+  authorName     String?
+  tableOfContent Json?
+  status         PublishStatus  @default(DRAFT)
+  publishedAt    DateTime?
+  seoTitle       String?
+  seoDesc        String? @db.Text
+  metaKeywords   String? @db.Text
+  noindex        Boolean        @default(false)
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+  categories     BlogCategory[]
+  redirects      BlogRedirect[]
+
+  @@index([status, publishedAt])
+  @@map("posts")
+}
+
+model Inquiry {
+  id          String      @id @default(uuid())
+  type        InquiryType @default(CONTACT)
+  name        String
+  email       String
+  countryCode String      @default("+91")
+  phone       String?
+  message     String @db.Text
+  productId   String?
+  sourcePage  String? @db.Text
+  ipAddress   String?
+  userAgent   String? @db.Text
+  isRead      Boolean     @default(false)
+  status      LeadStatus  @default(NEW)
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+  product     Product?    @relation(fields: [productId], references: [id], onDelete: SetNull)
+
+  notifications InquiryNotification[]
+  emailStatus   InquiryNotificationStatus?
+  emailResponse Json?
+  smsStatus     InquiryNotificationStatus?
+  smsResponse   Json?
+
+  @@index([isRead, createdAt])
+  @@index([type, status])
+  @@map("inquiries")
+}
+
+model InquiryNotification {
+  id          String                    @id @default(uuid())
+  inquiryId   String
+  channel     InquiryNotificationChannel
+  recipient   String                    @db.VarChar(320)
+  status      InquiryNotificationStatus @default(PENDING)
+  response    String?                   @db.Text
+  createdAt   DateTime                  @default(now())
+  completedAt DateTime?
+  inquiry     Inquiry                   @relation(fields: [inquiryId], references: [id], onDelete: Cascade)
+
+  @@index([inquiryId])
+  @@map("inquiry_notifications")
+}
+
+enum InquiryNotificationChannel {
+  EMAIL
+  SMS
+}
+
+enum InquiryNotificationStatus {
+  PENDING
+  SUCCESS
+  FAILED
+}
+
+model AuditLog {
+  id         String   @id @default(uuid())
+  userId     String?
+  action     String
+  entity     String
+  entityId   String?
+  method     String?
+  path       String? @db.Text
+  statusCode Int?
+  ip         String?
+  userAgent  String? @db.Text
+  meta       Json?
+  createdAt  DateTime @default(now())
+  user       User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([entity, entityId])
+  @@index([createdAt])
+  @@map("audit_logs")
+}
+
+enum InquiryType {
+  CONTACT
+  PRODUCT
+}
+
+enum ContactType {
+  HEAD_OFFICE
+  BRANCH
+  SALES
+  SUPPORT
+}
+
+enum NewsType {
+  NEWS
+  EVENT
+}
+
+enum AttributeType {
+  SELECT
+  TEXT
+  NUMBER
+  COLOR_SWATCH
+  BOOLEAN
+}
+
+enum VideoType {
+  NONE
+  EMBED_URL
+  DIRECT_UPLOAD
+}
+
+// ---------- Marketing content ----------
+
+model Slider {
+  id          String   @id @default(uuid())
+  title       String?
+  description String? @db.LongText
+  imageUrl    String @db.Text
+  imageAlt    String? @db.Text
+  redirectUrl String? @db.Text
+  sortOrder   Int      @default(0)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([isActive, sortOrder])
+  @@map("sliders")
+}
+
+model Catalog {
+  id          String   @id @default(uuid())
+  categoryId  String?
+  category    ProductCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  title       String
+  coverImage  String @db.Text
+  coverAlt    String? @db.Text
+  pdfFile     String @db.Text
+  fileSizeKb  Int?
+  downloadCount Int @default(0)
+  redirectUrl String? @db.Text
+  sortOrder   Int      @default(0)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([isActive, sortOrder])
+  @@index([categoryId])
+  @@map("catalogs")
+}
+
+model GalleryAlbum {
+  id          String         @id @default(uuid())
+  name        String
+  slug        String         @unique
+  description String? @db.LongText
+  coverImage  String? @db.Text
+  sortOrder   Int            @default(0)
+  isActive    Boolean        @default(true)
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+  images      GalleryImage[]
+
+  @@map("gallery_albums")
+}
+
+model GalleryImage {
+  id        String        @id @default(uuid())
+  albumId   String?
+  imageUrl  String @db.Text
+  alt       String? @db.Text
+  caption   String? @db.Text
+  sortOrder Int           @default(0)
+  isActive  Boolean       @default(true)
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+  album     GalleryAlbum? @relation(fields: [albumId], references: [id], onDelete: SetNull)
+
+  @@index([albumId, sortOrder])
+  @@map("gallery_images")
+}
+
+model PublicContact {
+  id        String      @id @default(uuid())
+  type      ContactType @unique
+  phones    Json        @default("[]")
+  emails    Json        @default("[]")
+  whatsapps Json        @default("[]")
+  mapUrl    String? @db.Text
+  showMap   Boolean     @default(false)
+  address   String? @db.Text
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+
+  @@map("public_contacts")
+}
+
+model PageMeta {
+  id               String   @id @default(uuid())
+  page             String   @unique
+  title            String?
+  keywords         String? @db.Text
+  description      String? @db.LongText
+  pageSchema       String? @db.LongText
+  breadcrumbSchema String? @db.LongText
+  ogImage          String? @db.Text
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@map("page_metas")
+}
+
+// ---------- Blog & news ----------
+
+model BlogCategory {
+  id          String   @id @default(uuid())
+  name        String
+  slug        String   @unique
+  description String? @db.LongText
+  sortOrder   Int      @default(0)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  posts       Post[]
+
+  @@map("blog_categories")
+}
+
+// Slug history so an old URL can 301 to the post's current slug.
+model BlogRedirect {
+  id        String   @id @default(uuid())
+  oldSlug   String   @unique
+  postId    String
+  createdAt DateTime @default(now())
+  post      Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  @@map("blog_redirects")
+}
+
+model NewsEvent {
+  id             String        @id @default(uuid())
+  type           NewsType      @default(NEWS)
+  slug           String        @unique
+  title          String
+  excerpt        String? @db.Text
+  content        String @db.LongText
+  coverMedia     String? @db.Text
+  featuredAlt    String? @db.Text
+  ogImage        String? @db.Text
+  authorName     String?
+  tableOfContent Json?
+  eventStartsAt  DateTime?
+  eventEndsAt    DateTime?
+  location       String?
+  status         PublishStatus @default(DRAFT)
+  publishedAt    DateTime?
+  seoTitle       String?
+  seoDesc        String? @db.Text
+  metaKeywords   String? @db.Text
+  noindex        Boolean       @default(false)
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  @@index([status, publishedAt])
+  @@map("news_events")
+}
+
+// ---------- Products (PIM) ----------
+
+model ProductCategory {
+  id          String            @id @default(uuid())
+  parentId    String?
+  name        String
+  // Not globally unique: a size slug such as "300x600-mm" may repeat under different main categories (the website
+  // URL is /{main-category-slug}/{size-slug}). The service keeps it unique inside one main category.
+  slug        String
+  // Materialised path of ancestor ids, e.g. "a/b/c/", kept up to date by the service.
+  path        String            @default("") @db.VarChar(700)
+  image       String? @db.Text
+  imageAlt    String? @db.Text
+  description String? @db.LongText
+  sortOrder   Int               @default(0)
+  isActive    Boolean           @default(true)
+  // Main categories only: listed in the website footer's Products column.
+  showInFooter Boolean          @default(false)
+  thickness    String?          @db.VarChar(200)
+  pcsPerBox    String?          @db.VarChar(200)
+  coverageArea String?          @db.VarChar(200)
+  technicalSpecification String? @db.Text
+  packingDetails String? @db.Text
+  metaTitle String? @db.VarChar(200)
+  metaKeywords String? @db.VarChar(500)
+  metaDescription String? @db.VarChar(500)
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+  parent      ProductCategory?  @relation("CategoryTree", fields: [parentId], references: [id], onDelete: Restrict)
+  children    ProductCategory[] @relation("CategoryTree")
+  products    Product[]
+  catalogs    Catalog[]
+
+  @@unique([parentId, slug])
+  @@index([parentId])
+  @@index([slug])
+  @@index([path])
+  @@map("product_categories")
+}
+
+model Attribute {
+  id              String                  @id @default(uuid())
+  name            String
+  slug            String                  @unique
+  type            AttributeType           @default(SELECT)
+  unit            String?
+  isFilterable    Boolean                 @default(false)
+  isActive        Boolean                 @default(true)
+  isVariantOption Boolean                 @default(false)
+  isRequired      Boolean                 @default(false)
+  sortOrder       Int                     @default(0)
+  createdAt       DateTime                @default(now())
+  updatedAt       DateTime                @updatedAt
+  values          AttributeValue[]
+  productValues   ProductAttributeValue[]
+
+  @@map("attributes")
+}
+
+model AttributeValue {
+  id            String                  @id @default(uuid())
+  attributeId   String
+  value         String
+  colorHex      String?
+  previewImage  String?                 @db.Text
+  isActive      Boolean                 @default(true)
+  sortOrder     Int                     @default(0)
+  createdAt     DateTime                @default(now())
+  updatedAt     DateTime                @updatedAt
+  attribute     Attribute               @relation(fields: [attributeId], references: [id], onDelete: Cascade)
+  productValues ProductAttributeValue[]
+  variantValues ProductVariantValue[]
+
+  @@unique([attributeId, value])
+  @@map("attribute_values")
+}
+
+model Product {
+  id               String                  @id @default(uuid())
+  productNumber    Int                     @unique @default(autoincrement())
+  name             String
+  // Not globally unique: a design name may be reused across collections (IMPALA is both a
+  // large-format slab and a 600x1200 tile). The public URL is /<collection>/<size>/<design>
+  // and publicGet() scopes its lookup to the size, so uniqueness is enforced per size in
+  // ProductsService.save() instead. A global constraint here forced "-2"/"-3" slugs.
+  slug             String
+  shortDescription String? @db.Text
+  description      String? @db.LongText
+  coverImage       String @db.Text
+  coverAlt         String? @db.Text
+  mainImages       Json                    @default("[]")
+  previewImage     String? @db.Text
+  galleryImages    Json                    @default("[]")
+  videoType        VideoType               @default(NONE)
+  videoSource      String? @db.Text
+  pdfCatalogue     String? @db.Text
+  // false = specification mode, true = variant (SKU) matrix mode
+  hasVariants      Boolean                 @default(false)
+  metaTitle        String?
+  metaKeywords     String? @db.Text
+  metaDescription  String? @db.Text
+  isActive         Boolean                 @default(true)
+  sortOrder        Int                     @default(0)
+  createdAt        DateTime                @default(now())
+  updatedAt        DateTime                @updatedAt
+  categories       ProductCategory[]
+  attributeValues  ProductAttributeValue[]
+  variants         ProductVariant[]
+  inquiries        Inquiry[]
+
+  @@index([isActive, sortOrder])
+  @@index([slug])
+  @@map("products")
+}
+
+model ProductAttributeValue {
+  id               String          @id @default(uuid())
+  productId        String
+  attributeId      String
+  attributeValueId String?
+  customValue      String?
+  product          Product         @relation(fields: [productId], references: [id], onDelete: Cascade)
+  attribute        Attribute       @relation(fields: [attributeId], references: [id], onDelete: Cascade)
+  attributeValue   AttributeValue? @relation(fields: [attributeValueId], references: [id], onDelete: Cascade)
+
+  @@unique([productId, attributeId, attributeValueId])
+  @@index([attributeId, attributeValueId])
+  @@map("product_attribute_values")
+}
+
+model ProductVariant {
+  id        String                @id @default(uuid())
+  productId String
+  sku       String
+  title     String?
+  price     Decimal?              @db.Decimal(10, 2)
+  image     String? @db.Text
+  isActive  Boolean               @default(true)
+  createdAt DateTime              @default(now())
+  updatedAt DateTime              @updatedAt
+  product   Product               @relation(fields: [productId], references: [id], onDelete: Cascade)
+  values    ProductVariantValue[]
+
+  @@unique([productId, sku])
+  @@map("product_variants")
+}
+
+model ProductVariantValue {
+  variantId        String
+  attributeValueId String
+  variant          ProductVariant @relation(fields: [variantId], references: [id], onDelete: Cascade)
+  attributeValue   AttributeValue @relation(fields: [attributeValueId], references: [id], onDelete: Cascade)
+
+  @@id([variantId, attributeValueId])
+  @@map("product_variant_values")
+}
+
+model Redirect {
+  id        String   @id @default(uuid())
+  fromPath  String   @unique @db.VarChar(500)
+  toPath    String   @db.VarChar(500)
+  permanent Boolean  @default(true)
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  @@map("redirects")
+}

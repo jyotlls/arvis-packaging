@@ -1,0 +1,1 @@
+ALTER TABLE `attributes` ADD COLUMN `isActive` BOOLEAN NOT NULL DEFAULT true;

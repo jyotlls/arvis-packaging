@@ -1,0 +1,8 @@
+.env
+node_modules
+
+# Production deployment artefacts
+.env.production
+.env.*.local
+backups/
+certs/
